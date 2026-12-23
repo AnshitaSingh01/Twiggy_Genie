@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+pyjwt
+bcrypt
+python-dotenv
+tzdata
