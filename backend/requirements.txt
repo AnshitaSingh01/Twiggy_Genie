@@ -5,3 +5,4 @@ pyjwt
 bcrypt
 python-dotenv
 tzdata
+mcp>=1.10,<2
