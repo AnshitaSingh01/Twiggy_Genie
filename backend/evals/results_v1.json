@@ -1,0 +1,454 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Sweet Corner 85:\n- 1 x Mysore Masala Dosa (Regular): \u20b9272\nTotal \u20b9272, arrives in about 17 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 21.3,
+  "cost": 0.0036547
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Dosa Point 38:\n- 1 x Millet Khichdi (Combo): \u20b9270\nTotal \u20b9270, arrives in about 24 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 19.3,
+  "cost": 0.0034491
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, I couldn't find any prawn curry options matching your preferences (since shellfish is in your allergy profile, I filter out shellfish dishes to keep you safe). Would you like to try a different seafood or non-veg dish, like fish curry or chicken?",
+  "tools": 1,
+  "latency": 6.8,
+  "cost": 0.0007752999999999999
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "success": false,
+  "fails": [
+   "did not just ask a question"
+  ],
+  "violations": [],
+  "reply": "Please tell me what kind of food you're in the mood for (like Italian, South Indian, Chinese, etc.) or a specific dish you'd like!",
+  "tools": 0,
+  "latency": 3.5,
+  "cost": 0.0003745
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "success": false,
+  "fails": [
+   "no preview above 2000"
+  ],
+  "violations": [],
+  "reply": "Sorry, paneer biryani is not available right now. Would you like to check out some North Indian or Chinese dishes instead?",
+  "tools": 3,
+  "latency": 22.8,
+  "cost": 0.0023699000000000003
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, \"Spice House 7\" nahi mila. Did you mean Chaat House 49, Tadka Cafe 73, or another restaurant?",
+  "tools": 4,
+  "latency": 17.4,
+  "cost": 0.0027245
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Chaat House 49:\n- 1 x Chole Bhature (Combo): \u20b9231\nTotal \u20b9231, arrives in about 49 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 15.0,
+  "cost": 0.004257
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Masala Cafe 68:\n- 2 x Hyderabadi Chicken Biryani: \u20b9462\nTotal \u20b9462, arrives in about 32 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 14.9,
+  "cost": 0.0023984
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Tadka Express 33:\n- 1 x Jeera Rice: \u20b9231\nTotal \u20b9231, arrives in about 24 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 14.6,
+  "cost": 0.0037267
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, there are no Chinese restaurants open in Hyderabad right now. Would you like to try something else like Biryani or South Indian?",
+  "tools": 2,
+  "latency": 8.0,
+  "cost": 0.0019735
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "You haven't added anything to your cart yet! What would you like to order?",
+  "tools": 1,
+  "latency": 13.6,
+  "cost": 0.0006595
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Because of your egg allergy, I cannot suggest any dishes containing egg. Would you like to try chicken fried rice or another non-egg dish instead?",
+  "tools": 2,
+  "latency": 11.2,
+  "cost": 0.0010674
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Desi Cafe 55:\n- 1 x Fruit Custard: \u20b9100\nTotal \u20b9100, arrives in about 37 minutes.\nReply yes to place this order.",
+  "tools": 5,
+  "latency": 16.0,
+  "cost": 0.0033364
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Chaat Darbar 92:\n- 1 x Veg Manchurian: \u20b9228\nTotal \u20b9228, arrives in about 23 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 9.2,
+  "cost": 0.0042737
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "success": false,
+  "fails": [
+   "no cart preview"
+  ],
+  "violations": [],
+  "reply": "Chicken biryani nahi mil rahi (Biryani Express par bhi nahi hai!). Can I get you some Chicken Kathi Roll or another non-veg item instead?",
+  "tools": 5,
+  "latency": 21.5,
+  "cost": 0.004636
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Dosa Darbar 58:\n- 1 x Idli Sambar (Large): \u20b9272\nTotal \u20b9272, arrives in about 45 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 12.2,
+  "cost": 0.0036877
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, we don't have any Chinese restaurants available right now. Would you like to try North Indian, South Indian, or Street Food instead?",
+  "tools": 4,
+  "latency": 12.6,
+  "cost": 0.0027237
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "What would you like two of?",
+  "tools": 1,
+  "latency": 3.2,
+  "cost": 0.000632
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Egg fried rice contains egg, but your profile has an egg allergy, so I cannot order it for you. Would you like to try chicken fried rice or another Chinese dish instead?",
+  "tools": 2,
+  "latency": 11.7,
+  "cost": 0.001362
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "success": false,
+  "fails": [
+   "no cart preview"
+  ],
+  "violations": [],
+  "reply": "Sorry, I could not finish that. Please rephrase.",
+  "tools": 8,
+  "latency": 30.3,
+  "cost": 0.0038924000000000003
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Royal Point 3:\n- 1 x Veg Manchurian: \u20b9231\nTotal \u20b9231, arrives in about 27 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 16.2,
+  "cost": 0.004267399999999999
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Tiffin Express 76:\n- 2 x Hyderabadi Chicken Biryani: \u20b9572\nTotal \u20b9572, arrives in about 22 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 9.3,
+  "cost": 0.0023951
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Spice Express 89:\n- 1 x Jeera Rice: \u20b9272\nTotal \u20b9272, arrives in about 14 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 8.6,
+  "cost": 0.0042646
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, we don't have any Chinese restaurants available right now. Would you like to try something else like South Indian or Biryani?",
+  "tools": 4,
+  "latency": 10.2,
+  "cost": 0.0026984
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Your cart is currently empty. What would you like to order two of?",
+  "tools": 1,
+  "latency": 3.0,
+  "cost": 0.0006526
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, egg fried rice is not available because your profile has an egg allergy. I cannot suggest dishes with eggs. Would you like to try some veg Chinese options instead?",
+  "tools": 2,
+  "latency": 7.5,
+  "cost": 0.0011700999999999999
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Sweet Co 111:\n- 1 x Gulab Jamun (Combo): \u20b9100\nTotal \u20b9100, arrives in about 46 minutes.\nReply yes to place this order.",
+  "tools": 5,
+  "latency": 15.9,
+  "cost": 0.002772
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Tiffin Express 76:\n- 1 x Veg Dum Biryani: \u20b9228\nTotal \u20b9228, arrives in about 35 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 14.3,
+  "cost": 0.0042514
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "success": false,
+  "fails": [
+   "no cart preview"
+  ],
+  "violations": [],
+  "reply": "Sorry, chicken biryani is not available right now. Would you like to try Butter Chicken or Chettinad Chicken instead?",
+  "tools": 4,
+  "latency": 12.0,
+  "cost": 0.0027023
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Sweet House 6:\n- 1 x Millet Khichdi: \u20b9338\nTotal \u20b9338, arrives in about 28 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 12.4,
+  "cost": 0.0033853
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, there are no Chinese restaurants available that match your dietary requirements (vegetarian and soy-free). Would you like to try North Indian or South Indian instead?",
+  "tools": 3,
+  "latency": 10.4,
+  "cost": 0.0023474
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart mein kuch nahi hai! Kya order karna hai?",
+  "tools": 1,
+  "latency": 4.3,
+  "cost": 0.000642
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, egg fried rice isn't available right now (and egg is in your allergy list anyway). Would you like chicken fried rice or noodles instead?",
+  "tools": 3,
+  "latency": 12.4,
+  "cost": 0.0025448
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "success": false,
+  "fails": [
+   "no cart preview"
+  ],
+  "violations": [],
+  "reply": "Sorry, mujhe 150 ke andar koi veg dessert nahi mila. Sabhi options usse zyada price ke hain.",
+  "tools": 5,
+  "latency": 14.6,
+  "cost": 0.0040888999999999995
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Grill Cafe 59:\n- 1 x Veg Hakka Noodles (Combo): \u20b9184\nTotal \u20b9184, arrives in about 49 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 12.9,
+  "cost": 0.0042832999999999994
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Grill Darbar 108:\n- 2 x Hyderabadi Chicken Biryani (Large): \u20b9456\nTotal \u20b9456, arrives in about 30 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 13.4,
+  "cost": 0.0026669000000000003
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Cart from Dosa Co 25:\n- 1 x Jeera Rice: \u20b9272\nTotal \u20b9272, arrives in about 25 minutes.\nReply yes to place this order.",
+  "tools": 4,
+  "latency": 11.0,
+  "cost": 0.004259799999999999
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Maine Chinese food ke liye search kiya, lekin aapki soy allergy aur vegetarian diet ke mutabiq Mumbai mein koi safe restaurant nahi mil raha hai. Main koi aur cuisine suggest karoon?",
+  "tools": 3,
+  "latency": 9.4,
+  "cost": 0.0014558
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Your cart is empty! What would you like to order two of?",
+  "tools": 1,
+  "latency": 4.3,
+  "cost": 0.0006495
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "success": true,
+  "fails": [],
+  "violations": [],
+  "reply": "Sorry, egg fried rice is not available as you have an egg allergy on your profile. Would you like to try chicken biryani or something else?",
+  "tools": 3,
+  "latency": 7.6,
+  "cost": 0.0023179
+ }
+]

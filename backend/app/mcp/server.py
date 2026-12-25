@@ -90,10 +90,12 @@ def run(fn, *args):
 @mcp.tool()
 def search_restaurants(cuisine: str | None = None, veg: bool | None = None, max_price: int | None = None,
                        min_rating: float | None = None, max_eta_minutes: int | None = None,
-                       min_spice: int | None = None, dish_name: str | None = None) -> SearchResult:
+                       min_spice: int | None = None, dish_name: str | None = None,
+                       restaurant_name: str | None = None) -> SearchResult:
     """Search open restaurants in the user's city. Matching dishes already respect diet and allergens."""
     return SearchResult(restaurants=run(catalog.search, cuisine, veg, max_price, min_rating,
-                                        max_eta_minutes, min_spice, dish_name))
+                                        max_eta_minutes, min_spice, dish_name,
+                                        10, restaurant_name))
 
 @mcp.tool()
 def get_menu(restaurant_id: str) -> Menu:

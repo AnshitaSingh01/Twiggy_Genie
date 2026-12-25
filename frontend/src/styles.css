@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#faf7f4;color:#222}
+.card{background:#fff;border:1px solid #e8e2dc;border-radius:10px;padding:16px}
+.auth{max-width:380px;margin:40px auto}
+form{display:flex;flex-direction:column;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+input,select{padding:9px;border:1px solid #ccc;border-radius:8px;font:inherit;width:100%}
+button{padding:9px 16px;border:0;border-radius:8px;background:#e8590c;color:#fff;cursor:pointer;font:inherit}
+button:disabled{opacity:.5}
+button.link{background:none;color:#e8590c}
+.layout{display:grid;grid-template-columns:1fr 320px;grid-template-rows:auto 1fr;gap:12px;height:100dvh;padding:12px}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.chat{display:flex;flex-direction:column;min-height:0}
+.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+aside{overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.bubble{padding:10px 12px;border-radius:12px;white-space:pre-wrap;max-width:80%}
+.bubble.user{align-self:flex-end;background:#e8590c;color:#fff}
+.bubble.genie{align-self:flex-start;background:#f1ece7}
+details{font-size:13px;color:#666}
+pre{max-height:180px;overflow:auto;background:#f6f6f6;padding:8px}
+.row{display:flex;flex-direction:row;gap:8px}
+.between{justify-content:space-between}
+.muted{color:#777;font-size:14px}
+.error{color:#c92a2a;font-size:14px}
+@media(max-width:720px){.layout{grid-template-columns:1fr;grid-template-rows:auto 70dvh auto;height:auto}}

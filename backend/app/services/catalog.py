@@ -15,7 +15,7 @@ def _restaurant(r, eta):
             "price_band": r["price_band"], "eta_minutes": eta, "open_now": is_open_now(r)}
 
 def search(user, cuisine=None, veg=None, max_price=None, min_rating=None,
-           max_eta=None, min_spice=None, dish_name=None, limit=10):
+           max_eta=None, min_spice=None, dish_name=None, limit=10, name=None):
     with connect() as conn:
         rows = conn.execute("SELECT * FROM restaurants WHERE city = %s", (user["city"],)).fetchall()
         dishes = conn.execute(
@@ -32,7 +32,9 @@ def search(user, cuisine=None, veg=None, max_price=None, min_rating=None,
         menus.setdefault(d["restaurant_id"], []).append(d)
     results = []
     for r in rows:
-        if not is_open_now(r) or (cuisine and r["cuisine"].lower() != cuisine.lower()):
+        if not is_open_now(r) or (cuisine and r["cuisine"].lower().rstrip("s") != cuisine.lower().rstrip("s")):
+            continue
+        if name and name.lower() not in r["name"].lower():
             continue
         if min_rating is not None and r["rating"] < min_rating:
             continue
