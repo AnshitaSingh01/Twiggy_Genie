@@ -43,20 +43,17 @@ Model: gemini-3.5-flash-lite. 40 intents. Clock fixed at 13:00 IST.
 
 | Metric | Value |
 |---|---|
-| Task success | 37/40 (92%), including 4 correct refusals |
+| Task success | 39/40 (98%), including 4 correct refusals |
 | Constraint violations | 0 |
-| Avg tool calls | 2.9 |
-| Avg first-turn latency | 9.6 s |
-| Avg cost per intent (paid-tier list price) | $0.00228 |
+| Avg tool calls | 3.4 |
+| Avg first-turn latency | 13.5 s |
+| Avg cost per intent (paid-tier list price) | $0.00298 |
 
-Open failures: #20 "a dessert under 150", #30 and #37 "jain food, gluten free" ended without a cart preview.
+Open failure: #20 "a dessert under 150". The agent said none was available. A manual search of Desserts restaurants found no match, but the grader checks all dishes under 150, so it did not count the refusal.
 
-**History:** 34/40, then 38/40, now 37/40. The first jump came mostly from a fairer grader, which accepts a refusal when nothing matching exists. #30 passed in the previous run and failed in this one, so results vary between runs.
+History: 34/40, 38/40, 37/40, 39/40. The first jump came mostly from a fairer grader. Later runs include prompt and language fixes; results also vary between runs.
 
-**A bug found in live testing:** "yes place the order" was not recognised, and the model wrote a fake "Order placed" message although no order existed. Code now recognises more confirmations and blocks common forms of that claim.
-Limits of these numbers: one run of a non-deterministic model; grading for refusal and injection cases is heuristic; latency includes retries on model overload.
-
-**Bonus:** voice input and spoken replies (tested in Chrome).
+Limits: the model is non-deterministic, grading for refusal and injection cases is heuristic, and latency includes retries.
 
 ## Assumptions and limitations
 - ETA = longest prep time in the cart + straight-line distance at 25 km/h.
