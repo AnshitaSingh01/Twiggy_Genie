@@ -14,6 +14,9 @@ YES = re.compile(r"\s*(?:(?:yes|yeah|yep|haan|haa|ha|ok|okay)[\s,]+)?(?:please\s
 # the model cannot place orders, so it must never be the one saying an order was placed
 CLAIM = re.compile(r"order\s+(?:(?:has been|is|was)\s+)?(?:successfully\s+)?(?:placed|confirmed)\b|"
                    r"order\s+(?:place\s+)?ho\s+g(?:a)?ya", re.I)
+# decided in code: a prompt instruction alone did not keep replies in the user's language
+HINGLISH = re.compile(r"[\u0900-\u097f]|\b(hai|hain|chahiye|mangwao|mangao|kuch|andar|karo|kardo|khana|"
+                      r"mujhe|bhejo|wala|wali|teekha|meetha|nahi)\b", re.I)
 LIMIT = re.compile(r"(?:under|below|within|less than|max(?:imum)?)\s*(?:rs\.?|₹|inr)?\s*(\d{2,6})"
                    r"(?!\s*(?:min|\d))", re.I)
 
@@ -24,6 +27,7 @@ User profile: diet={diet}, allergens={allergens}, city={city}, default budget={b
 - Act when the request is clear enough: search, pick the best match, add to cart, then call preview_order.
 - If the request names no dish, cuisine, taste, meal or budget (e.g. "something nice"), do not search or add
   anything: ask what they feel like eating.
+- A diet or allergy requirement ("jain food, gluten free") is specific enough: search, pick a dish and preview.
 - Otherwise ask ONE clarifying question only when you cannot act: vague requests ("something nice"), or
   "make it two" with an empty cart or several possible items (check view_cart first).
 - "for two" means quantity 2. To change a quantity or swap, use add_to_cart with set_exact=true (0 removes).
@@ -88,6 +92,8 @@ async def run_turn(user, text):
         start = len(history)
         history.append({"role": "user", "parts": [{"text": text}]})
         system = SYSTEM.format(**{k: user[k] for k in ("diet", "allergens", "city", "budget")})
+        language = "Hinglish" if HINGLISH.search(text) else "English"
+        system += f"\nThe latest message is in {language}. Reply in {language}."
         tools = await declarations()
         preview, changed, reply, used = None, False, "", set()
         try:
