@@ -10,7 +10,7 @@ from . import llm
 MAX_STEPS = 8
 YES = re.compile(r"\s*(?:(?:yes|yeah|yep|haan|haa|ha|ok|okay)[\s,]+)?(?:please\s+)?"
                  r"(?:yes|yeah|yep|y|haan|haa|ha|go ahead|order kar do|kar do|"
-                 r"(?:confirm|place)(?:\s+(?:it|order|the order|my order))?)(?:\s+please)?\s*[.!]*\s*", re.I)
+                 r"(?:confirm|place)(?:\s+(?:it|order|the order|this order|my order))?)(?:\s+please)?\s*[.!]*\s*", re.I)
 # the model cannot place orders, so it must never be the one saying an order was placed
 CLAIM = re.compile(r"order\s+(?:(?:has been|is|was)\s+)?(?:successfully\s+)?(?:placed|confirmed)\b|"
                    r"order\s+(?:place\s+)?ho\s+g(?:a)?ya", re.I)
@@ -132,7 +132,9 @@ async def run_turn(user, text):
         false_claim = bool(CLAIM.search(reply)) and not used & {"track_order", "cancel_order"}
         if false_claim:
             reply = "No order has been placed. Tell me what you would like to order."
-        if (changed or false_claim) and not preview:  # the user always sees a preview after a cart change
+        # a misheard or unclear "yes": show the preview again, never guess
+        unclear_yes = not changed and bool(re.match(r"\s*(yes|yeah|haan|confirm)\b", text, re.I))
+        if (changed or false_claim or unclear_yes) and not preview:  # the user always sees a preview after a cart change
             result = await call("preview_order", {})
             preview = None if "error" in result else result
         if preview:
@@ -140,6 +142,8 @@ async def run_turn(user, text):
             reply = summary(preview)  # written by code, so prices and totals are exact
             if false_claim:
                 reply = "Your order is not placed yet.\n" + reply
+            elif unclear_yes:
+                reply = "I did not place it yet. Please reply with just yes.\n" + summary(preview)
         reply = reply or "Sorry, I could not finish that. Please rephrase."
         if false_claim and history[-1].get("role") == "model":
             history.pop()  # do not let the made-up confirmation stay in memory

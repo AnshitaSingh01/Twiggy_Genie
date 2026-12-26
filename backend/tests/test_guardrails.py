@@ -44,9 +44,9 @@ def test_above_2000_needs_two_yes(monkeypatch):
     assert calls == [("place_order", {"confirmation_id": "c", "confirm_high_value": True})]
 
 def test_yes_phrases():
-    for text in ["yes", "yes place the order", "Yes, place it.", "haan order kar do", "confirm"]:
+    for text in ["yes", "yes place the order", "Yes, place it.", "haan order kar do", "confirm", "yes place this order"]:
         assert loop.YES.fullmatch(text), text
-    for text in ["no", "ok", "yes but make it two", "order a pizza", "don't place it"]:
+    for text in ["no", "ok", "yes but make it two", "order a pizza", "don't place it", "yes play this order"]:
         assert not loop.YES.fullmatch(text), text
 
 def test_model_cannot_claim_an_order(monkeypatch):
