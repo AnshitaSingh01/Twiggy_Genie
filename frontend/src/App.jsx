@@ -25,7 +25,19 @@ function Auth({ onToken }) {
   )
 }
 
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition
+
+function speak(text) {
+  if (!window.speechSynthesis) return
+  window.speechSynthesis.cancel()
+  const speech = new SpeechSynthesisUtterance(text.replaceAll('₹', 'rupees '))
+  speech.lang = 'en-IN'
+  window.speechSynthesis.speak(speech)
+}
+
 function Chat({ token, logout }) {
+  const [listening, setListening] = useState(false)
+  const voice = useRef(false) // speak replies only for spoken requests
   const [messages, setMessages] = useState([])
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
@@ -59,11 +71,22 @@ function Chat({ token, logout }) {
         if (e.type === 'tool_call') add({ role: 'tool', name: e.name, detail: e.args })
         if (e.type === 'tool_result') add({ role: 'tool', name: `${e.name} result`, detail: e.result })
         if (e.type === 'cart') setCart(e.cart)
-        if (e.type === 'message') add({ role: 'genie', text: e.text })
+        if (e.type === 'message') { add({ role: 'genie', text: e.text }); if (voice.current) speak(e.text) }
       })
       api('/api/orders', token).then(setOrders).catch(fail)
     } catch (e) { setError(e.message) }
     setBusy(false)
+  }
+
+  function listen() {
+    window.speechSynthesis?.cancel() // do not record Genie's own voice
+    const rec = new Recognition()
+    rec.lang = 'en-IN'
+    rec.onresult = (e) => { voice.current = true; send(e.results[0][0].transcript) }
+    rec.onerror = (e) => setError(`Voice input failed: ${e.error}`)
+    rec.onend = () => setListening(false)
+    setListening(true)
+    rec.start()
   }
 
   const save = (body) => api('/api/profile', token, 'PUT', body)
@@ -88,8 +111,9 @@ function Chat({ token, logout }) {
           <div ref={bottom} />
         </div>
         {error && <p className="error">{error}</p>}
-        <form className="row" onSubmit={(e) => { e.preventDefault(); send(text) }}>
+        <form className="row" onSubmit={(e) => { e.preventDefault(); voice.current = false; send(text) }}>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="What would you like to eat?" />
+          {Recognition && <button type="button" onClick={listen} disabled={busy || listening} aria-label="Speak">{listening ? '…' : '🎤'}</button>}
           <button disabled={busy}>Send</button>
         </form>
       </main>
