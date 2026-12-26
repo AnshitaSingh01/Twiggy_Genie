@@ -8,8 +8,12 @@ from ..mcp.server import current, mcp
 from . import llm
 
 MAX_STEPS = 8
-YES = re.compile(r"\s*(yes|y|yes please|confirm|place it|place the order|yes place it|go ahead|"
-                 r"haan|ha|haa|haan kar do)\s*[.!]*\s*", re.I)
+YES = re.compile(r"\s*(?:(?:yes|yeah|yep|haan|haa|ha|ok|okay)[\s,]+)?(?:please\s+)?"
+                 r"(?:yes|yeah|yep|y|haan|haa|ha|go ahead|order kar do|kar do|"
+                 r"(?:confirm|place)(?:\s+(?:it|order|the order|my order))?)(?:\s+please)?\s*[.!]*\s*", re.I)
+# the model cannot place orders, so it must never be the one saying an order was placed
+CLAIM = re.compile(r"order\s+(?:(?:has been|is|was)\s+)?(?:successfully\s+)?(?:placed|confirmed)\b|"
+                   r"order\s+(?:place\s+)?ho\s+g(?:a)?ya", re.I)
 LIMIT = re.compile(r"(?:under|below|within|less than|max(?:imum)?)\s*(?:rs\.?|₹|inr)?\s*(\d{2,6})"
                    r"(?!\s*(?:min|\d))", re.I)
 
@@ -85,7 +89,7 @@ async def run_turn(user, text):
         history.append({"role": "user", "parts": [{"text": text}]})
         system = SYSTEM.format(**{k: user[k] for k in ("diet", "allergens", "city", "budget")})
         tools = await declarations()
-        preview, changed, reply = None, False, ""
+        preview, changed, reply, used = None, False, "", set()
         try:
             for _ in range(MAX_STEPS):
                 data = await llm.generate(system, history, tools)
@@ -100,6 +104,7 @@ async def run_turn(user, text):
                 responses = []
                 for fc in calls:
                     name, args = fc["name"], fc.get("args", {})
+                    used.add(name)
                     yield {"type": "tool_call", "name": name, "args": args}
                     before = await call("view_cart", {}) if name == "add_to_cart" else None
                     result = ({"error": "Not available"} if name == "place_order"
@@ -124,13 +129,20 @@ async def run_turn(user, text):
             del history[start:]  # never keep a half-finished turn
             raise
 
-        if changed and not preview:  # the user always sees a preview after a cart change
+        false_claim = bool(CLAIM.search(reply)) and not used & {"track_order", "cancel_order"}
+        if false_claim:
+            reply = "No order has been placed. Tell me what you would like to order."
+        if (changed or false_claim) and not preview:  # the user always sees a preview after a cart change
             result = await call("preview_order", {})
             preview = None if "error" in result else result
         if preview:
             session["pending"] = preview
             reply = summary(preview)  # written by code, so prices and totals are exact
+            if false_claim:
+                reply = "Your order is not placed yet.\n" + reply
         reply = reply or "Sorry, I could not finish that. Please rephrase."
+        if false_claim and history[-1].get("role") == "model":
+            history.pop()  # do not let the made-up confirmation stay in memory
         if not history[-1]["parts"] or history[-1].get("role") != "model":
             history.append({"role": "model", "parts": [{"text": reply}]})
         yield {"type": "message", "text": reply}

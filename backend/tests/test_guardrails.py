@@ -42,3 +42,24 @@ def test_above_2000_needs_two_yes(monkeypatch):
     assert calls == []
     asyncio.run(say("yes"))
     assert calls == [("place_order", {"confirmation_id": "c", "confirm_high_value": True})]
+
+def test_yes_phrases():
+    for text in ["yes", "yes place the order", "Yes, place it.", "haan order kar do", "confirm"]:
+        assert loop.YES.fullmatch(text), text
+    for text in ["no", "ok", "yes but make it two", "order a pizza", "don't place it"]:
+        assert not loop.YES.fullmatch(text), text
+
+def test_model_cannot_claim_an_order(monkeypatch):
+    async def fake_model(*_):
+        return {"candidates": [{"content": {"role": "model", "parts": [{"text": "Order placed. ID: x"}]}}]}
+    async def fake_call(name, args):
+        return {"error": "EMPTY_CART"}
+    async def no_tools():
+        return []
+    monkeypatch.setattr(loop.llm, "generate", fake_model)
+    monkeypatch.setattr(loop, "call", fake_call)
+    monkeypatch.setattr(loop, "declarations", no_tools)
+    user = {"id": "v", "diet": "veg", "allergens": [], "city": "Pune", "budget": None}
+    async def say():
+        return [e async for e in loop.run_turn(user, "book it now")]
+    assert asyncio.run(say())[-1]["text"].startswith("No order has been placed")
