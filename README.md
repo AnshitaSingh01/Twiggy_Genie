@@ -4,9 +4,9 @@ Order food from any MCP-capable assistant, or from Genie, the web chat.
 
 | | URL |
 |---|---|
-| Web app | TODO |
-| API docs | TODO/docs |
-| MCP endpoint (Streamable HTTP) | TODO/mcp |
+| Web app | https://twiggy-genie-psi-teal.vercel.app |
+| API docs | https://twiggy-genie-r4e6.onrender.com/docs |
+| MCP endpoint (Streamable HTTP) | https://twiggy-genie-r4e6.onrender.com/mcp |
 
 ## Get a test token
     curl -X POST BACKEND_URL/api/eval/token -H "Content-Type: application/json" \
