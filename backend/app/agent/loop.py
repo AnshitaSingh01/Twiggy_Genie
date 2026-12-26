@@ -79,6 +79,7 @@ async def run_turn(user, text):
                 args = {"confirmation_id": pending["confirmation_id"], "confirm_high_value": high}
                 yield {"type": "tool_call", "name": "place_order", "args": args}
                 result = await call("place_order", args)
+                session["limit"] = None
                 yield {"type": "tool_result", "name": "place_order", "result": result}
                 reply = (f"I could not place it: {result['error']}" if "error" in result else
                          f"Order placed. ID: {result['order_id']}, total ₹{result['total']}.")
